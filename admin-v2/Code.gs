@@ -1,0 +1,591 @@
+/** REE admin V2: entorno exclusivamente TEST, sin conexión a producción. */
+const CONFIG = {"name":"Red en Expansión | Administración TEST V2","marker":"REE_ADMIN_TEST_V2_ONLY","maxRows":500};
+const SCHEMA = {
+  "agenda": [
+    [
+      "year",
+      "Año comercial",
+      "select",
+      [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      true
+    ],
+    [
+      "cycle",
+      "Ciclo",
+      "select",
+      [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      true
+    ],
+    [
+      "start",
+      "Fecha inicio",
+      "date",
+      null,
+      true
+    ],
+    [
+      "end",
+      "Fecha término",
+      "date"
+    ],
+    [
+      "city",
+      "Ciudad / modalidad",
+      "text",
+      null,
+      true
+    ],
+    [
+      "title",
+      "Actividad",
+      "text",
+      null,
+      true
+    ],
+    [
+      "category",
+      "Línea / tipo",
+      "text",
+      null,
+      true
+    ],
+    [
+      "startTime",
+      "Hora inicio",
+      "time"
+    ],
+    [
+      "endTime",
+      "Hora término",
+      "time"
+    ],
+    [
+      "audience",
+      "Público",
+      "select",
+      [
+        "Toda la red",
+        "Liderazgos",
+        "Red e invitados",
+        "Por confirmar"
+      ],
+      true
+    ],
+    [
+      "summary",
+      "Descripción para la red",
+      "textarea",
+      null,
+      true
+    ],
+    [
+      "capacity",
+      "Cupos",
+      "number"
+    ],
+    [
+      "status",
+      "Estado inscripción",
+      "select",
+      [
+        "Abiertas",
+        "Pendiente habilitación",
+        "Próximamente",
+        "Cupos agotados",
+        "Cerradas",
+        "Realizada"
+      ],
+      true
+    ],
+    [
+      "formUrl",
+      "Link de inscripción",
+      "url"
+    ],
+    [
+      "visibility",
+      "Visibilidad",
+      "select",
+      [
+        "Oculto",
+        "Visible",
+        "Histórico"
+      ],
+      true
+    ],
+    [
+      "owner",
+      "Responsable",
+      "text"
+    ],
+    [
+      "notes",
+      "Notas internas",
+      "textarea"
+    ],
+    [
+      "source",
+      "Fuente / referencia",
+      "text"
+    ],
+    [
+      "imageUrl",
+      "Imagen de portada (URL)",
+      "url"
+    ],
+    [
+      "modality",
+      "Modalidad",
+      "select",
+      [
+        "Presencial",
+        "Virtual",
+        "Mixta"
+      ],
+      true
+    ],
+    [
+      "detail",
+      "Detalle público · ¿Qué encontrarás?",
+      "textarea"
+    ],
+    [
+      "capacityText",
+      "Cupos visibles · texto público",
+      "text"
+    ],
+    [
+      "footerText",
+      "Mensaje destacado · pie",
+      "text"
+    ],
+    [
+      "participation",
+      "Tipo de participación",
+      "select",
+      [
+        "Con inscripción",
+        "Acceso directo",
+        "Solo informativa"
+      ],
+      true
+    ],
+    [
+      "accessUrl",
+      "Enlace de acceso directo",
+      "url"
+    ],
+    [
+      "buttonText",
+      "Texto del botón público",
+      "text"
+    ],
+    [
+      "badgeText",
+      "Texto de estado en portada",
+      "text"
+    ],
+    [
+      "pendingText",
+      "Mensaje cuando no hay enlace",
+      "text"
+    ],
+    [
+      "location",
+      "Ubicación / enlace de conexión",
+      "text"
+    ]
+  ],
+  "library": [
+    [
+      "year",
+      "Año comercial",
+      "select",
+      [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      true
+    ],
+    [
+      "cycle",
+      "Ciclo",
+      "select",
+      [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17"
+      ],
+      true
+    ],
+    [
+      "line",
+      "Línea",
+      "select",
+      [
+        "Línea 1",
+        "Línea 2"
+      ],
+      true
+    ],
+    [
+      "title",
+      "Título del material",
+      "text",
+      null,
+      true
+    ],
+    [
+      "type",
+      "Tipo",
+      "text",
+      null,
+      true
+    ],
+    [
+      "audience",
+      "Público",
+      "select",
+      [
+        "Toda la red",
+        "Liderazgos",
+        "Red e invitados",
+        "Por confirmar"
+      ],
+      true
+    ],
+    [
+      "description",
+      "Descripción",
+      "textarea"
+    ],
+    [
+      "url",
+      "Enlace Drive",
+      "url",
+      null,
+      true
+    ],
+    [
+      "validation",
+      "Estado de validación",
+      "select",
+      [
+        "Pendiente",
+        "Validado para la red"
+      ],
+      true
+    ],
+    [
+      "visibility",
+      "Visibilidad",
+      "select",
+      [
+        "No publicar",
+        "Publicar"
+      ],
+      true
+    ],
+    [
+      "notes",
+      "Observaciones internas",
+      "textarea"
+    ]
+  ]
+};
+const PUBLIC_CSS = "\n:root{--green:#114e3d;--deep:#103c35;--teal:#146b64;--leaf:#bfd96f;--ink:#1a4035;--muted:#63786e;--line:#dce9df;--surface:#fff;--bg:#f6f8f5;--soft:#edf4ee}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}button,select,input{font:inherit}button{cursor:pointer}.topline{height:5px;background:linear-gradient(90deg,#178348,#b9db70)}.wrap{width:min(1200px,calc(100% - 50px));margin:auto}.site-header{position:sticky;top:0;z-index:20;background:#ffffffed;border-bottom:1px solid #dae5dd;backdrop-filter:blur(12px)}.navrow{display:flex;justify-content:space-between;align-items:center;gap:25px;min-height:90px}.brand{display:flex;align-items:center;gap:16px}.brand img{object-fit:contain}.brand .biogreen{width:152px;max-height:60px}.brand .red{width:147px;max-height:63px}.brand i{height:30px;width:1px;background:#d4dfd4}.nav{display:flex;gap:6px}.nav a{padding:11px 13px;border-radius:9px;font-size:13px;font-weight:700;color:#456659}.nav a:hover,.nav a:focus-visible{background:#edf6ed;outline:none}.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#0d4237,#0d675f);color:white}.hero:before,.hero:after{content:\"\";position:absolute;border-radius:50%;background:#ffffff0a;z-index:-1}.hero:before{width:700px;height:700px;right:-180px;top:-390px}.hero:after{width:410px;height:410px;right:130px;bottom:-295px}.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:35px;padding:62px 0 70px;align-items:center}.kicker{font-size:12px;color:#d4e9ab;letter-spacing:1.8px;font-weight:800}.hero h1{font-size:clamp(46px,5vw,67px);letter-spacing:-2px;margin:15px 0 15px;line-height:1.05}.hero h1 span{color:#d0e6a1}.hero p{font-size:17px;line-height:1.65;max-width:580px;color:#e8f4ec;margin:0}.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.hero-cta a{padding:13px 18px;border-radius:10px;font-weight:800;font-size:13px}.hero-cta .primary{background:#c4df82;color:#173f2d}.hero-cta .secondary{border:1px solid #bbdad1}.hero-side{background:#ffffff12;border:1px solid #ffffff33;border-radius:17px;padding:25px}.hero-side small{font-size:12px;font-weight:800;letter-spacing:1px;color:#d7e6cf}.hero-side strong{font-size:42px;display:block;margin:9px 0 3px}.hero-side p{font-size:13px;color:#e0ece6}.hero-side hr{border:0;border-top:1px solid #ffffff38;margin:17px 0}.section{scroll-margin-top:105px;padding-top:65px}.section-heading{margin-bottom:25px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.6px;color:#1b8664}.section h2{font-size:33px;line-height:1.14;letter-spacing:-.9px;margin:7px 0 10px}.lede{margin:0;color:var(--muted);max-width:780px;font-size:14px;line-height:1.65}.toolbar{background:white;border:1px solid var(--line);box-shadow:0 10px 25px #123f2a0b;border-radius:17px;padding:23px;margin-bottom:17px}.control-row{display:grid;grid-template-columns:1.05fr 1fr 1.25fr;gap:15px}.control label{display:block;font-size:11px;font-weight:800;letter-spacing:.4px;color:#61746a;margin-bottom:7px}.control select,.control input{height:43px;border:1px solid #cddcd2;border-radius:9px;width:100%;background:white;padding:0 12px;color:#204e3c;font-size:13px}.control input::placeholder{color:#91a399}.control select:focus-visible,.control input:focus-visible{outline:2px solid #90ba86;outline-offset:2px}.toolbar-bottom{border-top:1px solid #e6eee8;margin-top:18px;padding-top:17px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}.pills{display:flex;gap:7px;flex-wrap:wrap}.pill{border:0;background:#edf4ee;color:#436d5b;font-weight:700;padding:9px 13px;border-radius:8px;font-size:12px}.pill.active{background:#17694e;color:white}.history{display:flex;align-items:center;gap:8px;color:#61786d;font-size:12px;font-weight:700}.history input{accent-color:#157653}.context{background:#eaf3e9;border-left:3px solid #90be72;border-radius:0 10px 10px 0;padding:12px 16px;color:#4e6b59;font-size:12px;margin-bottom:19px}.result-line{display:flex;justify-content:space-between;align-items:center;margin:17px 1px;gap:14px}.count{font-size:13px;color:#557467}.link-reset{color:#176b51;background:transparent;border:none;font-size:12px;font-weight:800;padding:8px}.grid-events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.event-card{border:1px solid #dce6dc;overflow:hidden;background:white;border-radius:16px;box-shadow:0 8px 23px #16432b10;display:flex;flex-direction:column}.event-photo{position:relative;height:145px;background:#e3eee5;overflow:hidden}.event-photo img{width:100%;height:100%;object-fit:cover}.card-abstract{position:absolute;inset:0;display:flex;align-items:center;padding:22px 30px;color:white;font-size:23px;font-weight:800;letter-spacing:1.3px;background:linear-gradient(105deg,#11543d,#388a5d)}.card-abstract.proyeccion{background:linear-gradient(110deg,#0d4850,#187d7c)}.card-abstract.preparacion{background:linear-gradient(110deg,#296d6a,#8aac73)}.card-abstract.producto{background:linear-gradient(110deg,#8ca96a,#47755d)}.card-abstract i{position:absolute;right:-70px;top:-140px;width:300px;height:300px;border-radius:50%;background:#ffffff1b}.corner-state{position:absolute;bottom:12px;right:14px;padding:6px 11px;font-size:10px;font-weight:800;border-radius:50px;background:#edf7e9;color:#1b7055;box-shadow:0 3px 15px #103c3320}.corner-state.pending{background:#fbf0d9;color:#8c6529}.corner-state.past{background:#e8ece9;color:#65786a}.event-main{padding:22px 23px 20px;flex:1;display:flex;flex-direction:column}.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:10px;font-weight:800;color:#59856a;letter-spacing:.4px}.meta span:first-child{color:#8b9f35}.event-main h3{font-size:23px;line-height:1.2;letter-spacing:-.55px;margin:14px 0 7px}.who{font-size:12px;color:#327b5c;font-weight:800}.event-main>p{font-size:13px;color:#607768;line-height:1.65;margin:12px 0 15px}.more{font-size:12px;color:#527566;margin:0 0 14px}.more summary{font-weight:700;cursor:pointer}.more p{margin:9px 0 0;line-height:1.55}.card-bottom{margin-top:auto;border-top:1px solid #e9efea;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px}.card-bottom>span:first-child{color:#6a8072;font-size:11px;max-width:50%}.card-link,.card-off{padding:10px 14px;border-radius:10px;font-weight:800;font-size:12px;white-space:nowrap}.card-link{background:#10563f;color:white}.card-link:hover{background:#19775a}.card-off{background:#eef2ef;color:#6e8376}.empty{border:1px dashed #b6d1be;background:#fff;text-align:center;border-radius:16px;padding:42px 20px;color:#5a7665}.empty strong{font-size:18px;color:#245a45;display:block;margin-bottom:6px}.info-line{margin-top:20px;border-radius:12px;background:#edf4ed;color:#546e59;border-left:3px solid #b6d776;padding:15px 19px;font-size:12px;line-height:1.7}.library-filters{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin:23px 0 19px}.library-filters .control{width:190px}.library-filters .control:first-child{width:160px}.library-filters .control:last-child{width:200px}.resources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.resource{background:white;border:1px solid var(--line);border-radius:16px;padding:23px;display:flex;flex-direction:column;gap:13px;min-height:267px}.resource-head{display:flex;justify-content:space-between;align-items:center;gap:6px}.resource-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:#edf5e9;color:#187754;font-size:24px}.res-tag{font-size:10px;font-weight:800;color:#527e60;background:#ecf6ec;padding:6px 8px;border-radius:30px;white-space:nowrap}.resource small{color:#68927a;font-weight:800;letter-spacing:1px;font-size:10px;text-transform:uppercase}.resource h3{font-size:20px;line-height:1.22;margin:0}.resource p{font-size:13px;line-height:1.62;color:#627b6d;margin:0}.pending-link{font-size:11px;font-weight:800;color:#8c8971;margin-top:auto;border-top:1px solid #ebefea;padding-top:14px}.learning{border:1px solid #dce8df;border-radius:17px;background:white;padding:29px 31px;display:grid;grid-template-columns:1.05fr .95fr;gap:25px}.learning h3{font-size:22px;margin:0 0 12px}.learning p{font-size:14px;color:#64786d;line-height:1.7;margin:0}.learning ul{margin:0;padding-left:19px;color:#3b6353;font-size:13px;line-height:2.1}.footer{background:#103d34;color:#d8e7d8;padding:28px 0;margin-top:75px}.footer-inner{display:flex;justify-content:space-between;gap:18px;font-size:12px}.footer-inner span{color:#b8d0ba}.hidden{display:none!important}@media(max-width:920px){.navrow{min-height:74px}.hero-grid{grid-template-columns:1fr}.hero-side{display:none}.control-row{grid-template-columns:1fr 1fr 1fr}.resources{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.wrap{width:calc(100% - 34px)}.navrow{flex-wrap:wrap;justify-content:center;padding:8px 0}.brand{gap:9px}.brand .biogreen{width:115px;max-height:44px}.brand .red{width:113px;max-height:45px}.nav{width:100%;justify-content:space-around}.nav a{padding:8px;font-size:12px}.hero-grid{padding:47px 0 54px}.hero h1{font-size:45px}.hero p{font-size:15px}.section{padding-top:49px;scroll-margin-top:140px}.section h2{font-size:28px}.toolbar{padding:17px}.control-row{grid-template-columns:1fr 1fr}.control-row .control:nth-child(3){grid-column:1/-1}.toolbar-bottom{gap:11px}.pills{gap:5px}.pill{font-size:11px;padding:9px 10px}.grid-events,.resources,.learning{grid-template-columns:1fr}.event-photo{height:130px}.library-filters{display:grid;grid-template-columns:1fr 1fr}.library-filters .control,.library-filters .control:first-child,.library-filters .control:last-child{width:auto}.library-filters .control:last-child{grid-column:1/-1}.footer-inner{display:block}.footer-inner span{display:block;margin-top:7px}.card-bottom{gap:7px}}\n\n\n/* Filtros y modalidades — edición v4 */\n.control-row{grid-template-columns:1fr 1fr 1.25fr 1fr;gap:13px}\n.mode-pill{position:absolute;top:12px;left:13px;z-index:2;padding:7px 11px;border-radius:999px;color:#174937;background:#edf7eb;font-size:11px;font-weight:800;border:1px solid #d4e9d5;box-shadow:0 1px 6px #123d2c22}\n.mode-pill.virtual{color:#1a5572;background:#e9f4fb;border-color:#c7e5f7}\n.mode-pill.mixta{color:#694b92;background:#f2ebf9;border-color:#e2d5f5}\n.foot-copy{display:flex;flex-direction:column;gap:2px;color:#557266;font-size:11px;max-width:57%;line-height:1.35}\n.foot-copy strong{color:#336f51;font-weight:800;font-size:12px}\n.foot-copy small{font-size:11px;color:#637b6e}\n.preview-notice{margin:16px 0 0;padding:10px 12px;border-radius:9px;background:#f4f6ee;border-left:3px solid #a7b875;color:#56715f;font-size:12px;line-height:1.6}\n.next-date{padding:4px 0 11px;margin:4px 0 9px;border-bottom:1px solid #ffffff33}\n.next-date strong{display:block;font-size:27px;line-height:1.2}\n.next-date p{margin:4px 0 0}\n@media(max-width:920px){.control-row{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:650px){.control-row{grid-template-columns:repeat(2,minmax(0,1fr))}.control-row .control:nth-child(3){grid-column:auto}.control-row .control:nth-child(4){grid-column:auto}.mode-pill{font-size:10px;top:10px;left:10px}.corner-state{font-size:10px!important}.foot-copy{max-width:55%}}\n@media(max-width:390px){.control-row{grid-template-columns:1fr}.control-row .control:nth-child(3),.control-row .control:nth-child(4){grid-column:auto}}\n.event-place{font-size:0.88rem;font-weight:550;line-height:1.55;color:#355b4c;margin:10px 0 8px}.event-place a{color:#15583f;text-decoration:underline;text-underline-offset:3px}.event-place a:hover{color:#0b3a2c}\n#libraryEmpty.hidden{display:none}\n.cover-fallback{background:linear-gradient(135deg,#125545 0%,#276b4d 52%,#b8d36d 100%)}\n.event-photo:has(.cover-fallback){background:linear-gradient(135deg,#125545,#b8d36d)}\n\n/* Red en Expansión — interfaz alineada con Mi Plan Comercial */\n:root{color-scheme:light;--green:#285b43;--deep:#204b37;--teal:#497c56;--leaf:#d8e8d6;--ink:#25352d;--muted:#607068;--line:#dbe4dc;--surface:#fff;--bg:#f3f6f1;--soft:#e7efe4;--shadow:0 8px 25px #1d39240a}\nbody{font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg)}\nbutton,a,input,select{touch-action:manipulation}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #8cb998;outline-offset:2px}\n.wrap{width:min(1080px,calc(100% - 40px))}.topline{height:3px;background:var(--green)}.site-header{background:#f3f6f1f5;border-color:var(--line);backdrop-filter:blur(12px)}.navrow{min-height:82px;gap:16px}.brand{gap:13px;flex-shrink:0}.brand .biogreen{width:120px;max-height:48px}.brand .red{width:154px;max-height:48px}.brand i{height:27px}.nav{background:#e4ebe3;padding:4px;gap:3px;border-radius:11px}.nav a{color:var(--green);padding:10px 15px;font-size:14px;font-weight:650;white-space:nowrap;display:flex;align-items:center;justify-content:center}.nav a:hover,.nav a:focus-visible{background:#fff}.nav .nav-plan{background:var(--green);color:white}.nav .nav-plan:hover,.nav .nav-plan:focus-visible{background:var(--deep);color:white}\n.hero{width:min(1080px,calc(100% - 40px));margin:24px auto 0;background:var(--green);border-radius:18px;overflow:hidden}.hero .wrap{width:auto;margin:0}.hero-grid{padding:30px 28px;grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr);gap:26px}.hero:before{width:340px;height:340px;top:-160px;right:-110px;border:1px solid #ffffff30;background:transparent;box-shadow:0 0 0 26px #ffffff0a,0 0 0 55px #ffffff08}.hero:after{display:none}.hero .kicker{font-size:11px;font-weight:700;letter-spacing:.13em;color:#d8e8d6}.hero h1{font-size:clamp(32px,5vw,46px);letter-spacing:-.035em;line-height:1.12;margin:12px 0 8px}.hero p{color:#e0eddf;font-size:16px;line-height:1.55}.hero-cta{margin-top:22px;gap:8px}.hero-cta a{min-height:43px;display:inline-flex;align-items:center;gap:8px;font-weight:650;padding:10px 14px;font-size:14px;border-radius:9px}.hero-cta .primary{background:#fff;color:var(--green)}.hero-cta .secondary{border-color:#ffffff75;color:white}.hero-side{background:#ffffff0d;border:1px solid #ffffff30;border-radius:13px;padding:16px 18px;min-width:0}.hero-side small{font-size:11px;letter-spacing:.1em;color:#d8e8d6}.hero-side strong,.next-date strong{font-size:19px;line-height:1.25;margin:6px 0 2px}.hero-side p,.next-date p{font-size:12px}.next-date{padding:5px 0 8px;margin:0 0 5px}.next-date:last-child{margin-bottom:0;padding-bottom:0;border:0}\n.section{padding-top:35px;scroll-margin-top:100px}.section-heading{margin-bottom:17px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.13em;color:var(--accent,#497c56)}.section h2{font-size:clamp(24px,3vw,30px);letter-spacing:-.03em;margin:5px 0 6px}.lede{color:var(--muted);font-size:14px}.tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tool-card{display:flex;align-items:flex-start;gap:14px;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px;min-width:0}.tool-plan{border-color:#b5cdb7}.tool-icon{display:grid;place-items:center;flex:0 0 46px;height:46px;border-radius:11px;color:var(--green);background:var(--soft)}.tool-icon svg{width:24px;height:24px}.tool-content{display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:1;height:100%}.tool-content h3{font-size:19px;letter-spacing:-.02em;margin:0 0 6px}.tool-content p{margin:0 0 15px;color:var(--muted);font-size:13px;line-height:1.6}.tool-button{display:inline-flex;justify-content:center;align-items:center;gap:10px;margin-top:auto;min-height:43px;padding:10px 14px;background:var(--green);color:white;border:1px solid var(--green);border-radius:9px;font-size:14px;font-weight:650;line-height:1.35}.tool-button:hover{background:var(--deep)}.outline-button{background:white;color:var(--green);border-color:#aebfb1}.outline-button:hover{background:var(--soft)}\n.toolbar,.event-card,.resource,.empty{border-color:var(--line);border-radius:14px;box-shadow:var(--shadow)}.toolbar{padding:20px}.control-row{grid-template-columns:repeat(4,minmax(0,1fr))}.control label{font-size:11px;letter-spacing:.06em;font-weight:650;color:#46584c}.control select,.control input{height:45px;min-width:0;background:#fbfcfa;border:1px solid #cad7cd;border-radius:9px;color:var(--ink);font-size:14px}.control select:focus-visible,.control input:focus-visible{outline:3px solid #8cb998}.pill{background:var(--soft);color:var(--green);font-size:12px;border-radius:8px;min-height:39px}.pill.active{background:var(--green);color:#fff}.history{font-size:13px}.context,.info-line,.preview-notice{background:var(--soft);border-left-color:#91b395;color:#46614e;border-radius:9px}.preview-notice{margin-top:10px}.grid-events{gap:16px}.event-main{padding:20px}.event-main h3{font-size:20px;letter-spacing:-.02em}.event-main>p,.resource p{font-size:14px;color:var(--muted)}.meta,.who{color:#497c56}.meta span:first-child{color:#497c56}.card-link{background:var(--green);font-size:13px;min-height:43px;display:inline-flex;align-items:center;justify-content:center;white-space:normal;text-align:center}.card-link:hover{background:var(--deep)}.resource{min-width:0;padding:20px}.resource-icon,.res-tag{background:var(--soft);color:var(--green)}.footer{margin-top:48px;background:var(--deep)}.footer-inner{font-size:12px}.library-filters{background:white;padding:17px 20px;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.library-filters .control{flex:1;min-width:0}.library-filters .control:first-child,.library-filters .control:last-child{width:auto}.event-main,.resource,.tool-content{overflow-wrap:anywhere}\n@media(max-width:920px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-side{display:block}.hero-side #nextDates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.next-date{border:0;margin:0}.control-row{grid-template-columns:repeat(2,minmax(0,1fr))}.nav a{padding:10px 11px}}\n@media(max-width:720px){.navrow{flex-wrap:wrap;justify-content:center;padding:10px 0;gap:9px}.brand{justify-content:center}.nav{width:100%}.nav a{flex:1;min-width:0;font-size:13px;padding:10px 5px;text-align:center;white-space:normal}.section{scroll-margin-top:145px}}\n@media(max-width:650px){.wrap,.hero{width:calc(100% - 32px)}.hero{margin-top:16px}.hero-grid{padding:24px 20px;gap:20px}.hero h1{font-size:33px}.hero p{font-size:15px}.hero-side{padding:13px 14px}.hero-side #nextDates{grid-template-columns:1fr;gap:5px}.hero-cta a{font-size:13px}.section{padding-top:29px}.tools-grid{grid-template-columns:1fr;gap:12px}.tool-card{padding:17px;gap:12px}.tool-icon{flex-basis:40px;height:40px}.tool-content h3{font-size:18px}.tool-button{font-size:13px;min-height:44px}.toolbar{padding:16px}.control-row .control:nth-child(3),.control-row .control:nth-child(4){grid-column:auto}.control select,.control input{font-size:16px;padding:0 9px}.library-filters{padding:15px}.library-filters .control:last-child{grid-column:1/-1}.card-bottom{flex-wrap:wrap}.card-bottom .foot-copy,.card-bottom>span:first-child{max-width:100%}.card-link{flex-shrink:0}.footer{margin-top:35px}}\n@media(max-width:390px){.control-row{grid-template-columns:1fr}.hero-cta a{width:100%;justify-content:center}.tool-button{width:100%}.tool-card{gap:10px}.nav a{font-size:12px}}\n@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}\n\n";
+
+function requireAdmin_(){
+ const active=String(Session.getActiveUser().getEmail()||"").trim().toLowerCase();
+ const effective=String(Session.getEffectiveUser().getEmail()||"").trim().toLowerCase();
+ const allowed=String(PropertiesService.getScriptProperties().getProperty("REE_ADMIN_EMAILS")||"").split(/[,;\n]/).map(x=>x.trim().toLowerCase()).filter(Boolean);
+ if(!active||active!==effective||!allowed.includes(active))throw new Error("Acceso no autorizado. Usa una cuenta habilitada.");
+ return active;
+}
+
+function cleanRecord_(kind,input){
+ if(!Object.prototype.hasOwnProperty.call(SCHEMA,kind)||!input||typeof input!=="object")throw Error("Registro inválido.");
+ const out={};
+ SCHEMA[kind].forEach(([key,label,type,options,required])=>{
+   const value=String(input[key]??"").trim();
+   if(value.length>(type==="textarea"?1200:500))throw Error(label+": texto demasiado largo.");
+   if(required&&!value)throw Error("Completa "+label+".");
+   if(value&&options&&!options.includes(value))throw Error(label+": opción no válida.");
+   if(value&&type==="url"&&!/^https:\/\/[^\s]+$/i.test(value))throw Error(label+": utiliza un enlace HTTPS.");
+   if(value&&type==="date"&&(!/^\d{4}-\d{2}-\d{2}$/.test(value)||!Number.isFinite(Date.parse(value))||new Date(value).toISOString().slice(0,10)!==value))throw Error(label+": fecha inválida.");
+   if(value&&type==="time"&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(value))throw Error(label+": hora inválida.");
+   if(value&&type==="number"&&(!/^\d+$/.test(value)||Number(value)>100000))throw Error(label+": número inválido.");
+   out[key]=value;
+ });
+ if(kind==="agenda"){
+   if(out.end&&out.end<out.start)throw Error("La fecha término no puede ser anterior al inicio.");
+   if(out.startTime&&out.endTime&&(!out.end||out.end===out.start)&&out.endTime<=out.startTime)throw Error("La hora término debe ser posterior al inicio.");
+   if(out.visibility==="Visible"&&out.status==="Abiertas"&&out.participation==="Con inscripción"&&!out.formUrl)throw Error("Falta enlace de inscripción.");
+   if(out.visibility==="Visible"&&out.participation==="Acceso directo"&&!out.accessUrl&&!/^https:\/\//i.test(out.location))throw Error("Falta enlace de acceso directo.");
+ }
+ if(kind==="library"&&out.visibility==="Publicar"&&out.validation!=="Validado para la red")throw Error("Valida el material antes de publicar.");
+ return out;
+}
+
+function assertIso_(s){return typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s}
+
+function deriveCycle_(date,calendar){
+ if(!assertIso_(date))throw Error("Ingresa una fecha de inicio válida.");
+ const hits=calendar.filter(c=>date>=c.start&&date<=c.end);
+ if(hits.length!==1)throw Error("Fecha fuera del calendario de prueba o con ciclos superpuestos.");
+ return {year:hits[0].year,cycle:hits[0].cycle};
+}
+
+function headers_(kind){return ["ID de prueba","Revisión","Fecha de modificación","Usuario","Acción",...SCHEMA[kind].map(x=>x[1])]}
+
+function sheetName_(kind){if(kind==="agenda")return "Agenda TEST";if(kind==="library")return "Biblioteca TEST";throw Error("Sección inválida.")}
+
+function textCell_(x){const s=String(x??"");return /^[=+\-@']/.test(s)?"'"+s:s}
+
+function book_(){
+ const id=PropertiesService.getScriptProperties().getProperty("REE_TEST_SHEET_ID");
+ if(!id)return null;
+ const b=SpreadsheetApp.openById(id);
+ const meta=b.getSheetByName("Control TEST");
+ if(b.getName()!==CONFIG.name||!meta||meta.getRange("A1").getDisplayValue()!==CONFIG.marker)throw Error("La planilla configurada no es el entorno TEST V2. Operación bloqueada.");
+ return b;
+}
+
+function initTab_(s,headers){
+ const missing=headers.length-s.getMaxColumns();if(missing>0)s.insertColumnsAfter(s.getMaxColumns(),missing);
+ s.getRange(1,1,1,headers.length).setValues([headers]).setBackground("#285b43").setFontColor("#ffffff").setFontWeight("bold");
+ s.setFrozenRows(1);
+}
+
+function readCalendar_(b){
+ const s=b.getSheetByName("Calendario TEST");
+ if(!s||s.getLastRow()<2||s.getLastRow()>100)throw Error("Calendario TEST no disponible.");
+ const rows=s.getRange(2,1,s.getLastRow()-1,4).getDisplayValues().filter(r=>r.some(Boolean));
+ const list=rows.map(r=>({year:r[0],cycle:r[1],start:r[2],end:r[3]}));
+ const seen=new Set();
+ list.forEach(c=>{
+  const key=c.year+"-"+c.cycle;
+  if(!SCHEMA.agenda[0][3].includes(c.year)||!SCHEMA.agenda[1][3].includes(c.cycle)||!assertIso_(c.start)||!assertIso_(c.end)||c.end<c.start||seen.has(key))throw Error("Calendario TEST inválido.");
+  seen.add(key);
+ });
+ list.sort((a,b)=>a.start.localeCompare(b.start));
+ for(let i=1;i<list.length;i++)if(list[i].start<=list[i-1].end)throw Error("Ciclos superpuestos en calendario TEST.");
+ return list;
+}
+
+function tab_(b,kind){
+ const s=b.getSheetByName(sheetName_(kind)),h=headers_(kind);
+ if(!s||s.getRange(1,1,1,h.length).getDisplayValues()[0].join("\u001f")!==h.join("\u001f"))throw Error("Encabezados TEST modificados; se bloqueó la operación.");
+ return s;
+}
+
+function latest_(b,kind){
+ const s=tab_(b,kind),n=s.getLastRow()-1;
+ if(n<0||n>CONFIG.maxRows)throw Error("Límite del historial TEST superado.");
+ const byId=new Map();
+ if(n){const rows=s.getRange(2,1,n,headers_(kind).length).getDisplayValues();
+ rows.forEach(r=>{
+   if(!r[0])return;
+   const rev=Number(r[1]),prior=byId.get(r[0]);
+   if(!/^TEST-[AB]-[0-9a-f-]{36}$/.test(r[0])||!Number.isInteger(rev)||rev!==(prior?prior.revision+1:1))throw Error("Historial TEST inconsistente; se bloqueó la operación.");
+   const obj={id:r[0],revision:rev,modifiedAt:r[2],modifiedBy:r[3],action:r[4]};
+   SCHEMA[kind].forEach(([key],i)=>obj[key]=r[5+i]);
+   byId.set(obj.id,obj);
+ });}
+ return Array.from(byId.values()).sort((a,b)=>String(b.modifiedAt).localeCompare(String(a.modifiedAt))||a.id.localeCompare(b.id));
+}
+
+function load_(email,b){
+ return {email,schema:SCHEMA,mode:"TEST_V2",ready:!!b,calendar:b?readCalendar_(b):[],state:b?{agenda:latest_(b,"agenda"),library:latest_(b,"library")}:{agenda:[],library:[]},sheetUrl:b?b.getUrl():""};
+}
+
+function adminLoad(){const email=requireAdmin_();return load_(email,book_())}
+
+function setupAdminTest(){
+ const email=requireAdmin_(),lock=LockService.getScriptLock();lock.waitLock(10000);
+ try{
+  const existing=book_();if(existing)return load_(email,existing);
+  const b=SpreadsheetApp.create(CONFIG.name);
+  b.setSpreadsheetTimeZone("America/Santiago");b.setSpreadsheetLocale("es_CL");
+  const control=b.getSheets()[0];control.setName("Control TEST");
+  control.getRange("A1:A4").setValues([[CONFIG.marker],["SOLO DATOS FICTICIOS · no conectar a producción"],["Historial por revisión; el panel muestra solo la última versión de cada ID."],["Calendario ficticio para comprobar el cálculo de ciclos."]]);
+  control.setColumnWidth(1,720);
+  const a=b.insertSheet("Agenda TEST"),l=b.insertSheet("Biblioteca TEST"),c=b.insertSheet("Calendario TEST");
+  initTab_(a,headers_("agenda"));initTab_(l,headers_("library"));initTab_(c,["Año comercial","Ciclo","Fecha inicio ISO","Fecha término ISO"]);
+  c.getRange(2,1,4,4).setNumberFormat("@").setValues([["2027","C4","2026-12-10","2027-01-06"],["2027","C5","2027-01-07","2027-01-27"],["2027","C6","2027-01-28","2027-02-17"],["2027","C7","2027-02-18","2027-03-10"]]);
+  c.autoResizeColumns(1,4);
+  SpreadsheetApp.flush();
+  const seed=cleanRecord_("agenda",{year:"2027",cycle:"C5",start:"2027-01-20",end:"2027-01-20",city:"Virtual",title:"Taller de planificación TEST",category:"Línea 1",startTime:"18:00",endTime:"19:00",audience:"Toda la red",summary:"Actividad ficticia para probar el administrador.",status:"Próximamente",visibility:"Oculto",modality:"Virtual",participation:"Solo informativa"});
+  append_(b,"agenda",seed,"TEST-A-"+Utilities.getUuid(),1,email,"Creación inicial TEST");
+  const resource=cleanRecord_("library",{year:"2027",cycle:"C5",line:"Línea 1",title:"Material de ejemplo TEST",type:"PDF",audience:"Toda la red",description:"Contenido ficticio para probar la biblioteca.",url:"https://example.com/demo.pdf",validation:"Pendiente",visibility:"No publicar"});
+  append_(b,"library",resource,"TEST-B-"+Utilities.getUuid(),1,email,"Creación inicial TEST");
+  const result=load_(email,b);
+  PropertiesService.getScriptProperties().setProperty("REE_TEST_SHEET_ID",b.getId());
+  return result;
+ }finally{lock.releaseLock()}
+}
+
+function normalize_(kind,input,cal){
+ if(!input||typeof input!=="object")throw Error("Registro inválido.");
+ if(kind==="agenda")return cleanRecord_(kind,{...input,...deriveCycle_(String(input.start||""),cal)});
+ if(kind==="library"){const record=cleanRecord_(kind,input);if(!cal.some(c=>c.year===record.year&&c.cycle===record.cycle))throw Error("Selecciona un ciclo del calendario TEST.");return record;}
+ throw Error("Sección inválida.");
+}
+
+function append_(b,kind,record,id,rev,email,action){
+ const s=tab_(b,kind),row=s.getLastRow()+1;
+ if(row>CONFIG.maxRows+1)throw Error("Límite de revisiones TEST alcanzado.");
+ if(row>s.getMaxRows())s.insertRowsAfter(s.getMaxRows(),20);
+ const cells=[id,rev,new Date().toISOString(),email,action,...SCHEMA[kind].map(([k])=>record[k]||"")].map(textCell_);
+ s.getRange(row,1,1,cells.length).setNumberFormat("@").setValues([cells]);
+ SpreadsheetApp.flush();
+}
+
+function adminSave(kind,input,expectedRevision){
+ const email=requireAdmin_(),lock=LockService.getScriptLock();lock.waitLock(10000);
+ try{
+  const b=book_();if(!b)throw Error("Crea el entorno TEST primero.");
+  const record=normalize_(kind,input,readCalendar_(b));
+  const id=String(input.id||"");const current=id?latest_(b,kind).find(r=>r.id===id):null;
+  if(id&&(!current||current.revision!==expectedRevision))throw Error("El registro cambió o no existe. Recarga antes de editar.");
+  if(!id&&expectedRevision!==0)throw Error("Revisión inválida.");
+  let action=id?"Edición":"Creación";
+  if(!current||current.visibility!==record.visibility)action+=" · "+record.visibility;
+  const nextId=id||("TEST-"+(kind==="agenda"?"A":"B")+"-"+Utilities.getUuid());
+  append_(b,kind,record,nextId,current?current.revision+1:1,email,action);
+  return {data:load_(email,b),selectedId:nextId};
+ }finally{lock.releaseLock()}
+}
+
+function isoDisplay_(s){return s?s.slice(8,10)+"/"+s.slice(5,7)+"/"+s.slice(0,4):""}
+
+function previewCard_(kind,r){
+ if(kind==="agenda")return reeTarjeta_({...r,id:"PREVIEW",start:isoDisplay_(r.start),end:isoDisplay_(r.end)});
+ return reeRecurso_({...r,line:r.line==="Línea 1"?"1":"2"});
+}
+
+function adminPreview(kind,input){
+ requireAdmin_();const b=book_();if(!b)throw Error("Crea el entorno TEST primero.");
+ const r=normalize_(kind,input,readCalendar_(b));const card=previewCard_(kind,r);
+ return "<!doctype html><html lang='es-CL'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta name='referrer' content='no-referrer'><style>"+PUBLIC_CSS+"\nbody{padding:12px;background:#f6f8f5}.grid-events,.resources{display:block;max-width:380px;margin:auto}a{pointer-events:none}</style></head><body><div class='"+(kind==="agenda"?"grid-events":"resources")+"'>"+card+"</div></body></html>";
+}
+
+function reeEsc_(x) {
+  return String(x == null ? '' : x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function reeUrl_(x) {
+  const s = String(x || '').trim();
+  return /^https:\/\/[^\s"'<>]+$/i.test(s) ? s : '';
+}
+function reeHora_(x) {
+  const s = String(x == null ? '' : x).trim();
+  const m=s.match(/^([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?$/);
+  if(m)return ('0'+m[1]).slice(-2)+':'+m[2];
+  // Fallback if the cell has a numeric time display rather than an HH:mm display.
+  if(/^0[,.]\d+$/.test(s)) {
+    const n=Number(s.replace(',','.')); const mins=Math.round(n*1440)%1440;
+    return ('0'+Math.floor(mins/60)).slice(-2)+':'+('0'+(mins%60)).slice(-2);
+  }
+  return '';
+}
+function reeSortDate_(s) {const m=String(s||'').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m?m[3]+'-'+m[2]+'-'+m[1]:'9999-99-99';}
+function reeCalendarYear_(s) {const m=String(s||'').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m?m[3]:'';}
+function reeShortDate_(s) {const m=String(s||'').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(!m)return 'Fecha por confirmar';return Number(m[1])+' '+['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][Number(m[2])-1]+' '+m[3];}
+function reeSlug_(s) {return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+const REE_PORTADAS_DEFAULT = {};
+function reeImagen_(url, activityId) {
+  const s=reeUrl_(url);if(!s)return REE_PORTADAS_DEFAULT[activityId] || '';
+  const m=s.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/i);
+  if(m)return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(m[1])+'&sz=w1200';
+  const m2=s.match(/^https:\/\/drive\.google\.com\/(?:open|uc)\?[^#]*\bid=([\w-]+)/i);
+  if(m2)return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(m2[1])+'&sz=w1200';
+  return s;
+}
+function reeParticipacion_(e) {
+  if(['Con inscripción','Acceso directo','Solo informativa'].includes(e.participation))return e.participation;
+  if(reeUrl_(e.accessUrl)||e.modality==='Virtual' && /bioencuentro/i.test(e.title))return 'Acceso directo';
+  return reeUrl_(e.formUrl)?'Con inscripción':'Solo informativa';
+}
+function reeTarjeta_(e) {
+  const E=reeEsc_,typ=reeParticipacion_(e),historic=e.visibility==='Histórico'||e.status==='Realizada';
+  const modality=e.modality||'Presencial',cat=e.category||'Actividad';
+  const clock=e.startTime && e.endTime ? e.startTime+'–'+e.endTime : (e.startTime || e.endTime);
+  const date=e.end && e.end!==e.start ? reeShortDate_(e.start)+' – '+reeShortDate_(e.end) : reeShortDate_(e.start);
+  const dateLine=date+(clock?' · '+clock:'');
+  const img=reeImagen_(e.imageUrl, e.id);
+  const visual=img?'<img src="'+E(img)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':
+    '<div class="card-abstract liderazgo"><span>'+E(cat.toUpperCase())+'</span><i></i></div>';
+  const direct=reeUrl_(e.location) && modality!=='Presencial' ? reeUrl_(e.location) : reeUrl_(e.accessUrl);
+  const form=reeUrl_(e.formUrl);
+  let state='', stateClass='pending', cta='';
+  if(historic){state='Realizada';stateClass='past';cta='<span class="card-off">Encuentro realizado</span>';}
+  else if(typ==='Acceso directo'){
+    state=e.badgeText||'No requiere inscripción';stateClass='open';
+    cta=direct?'<a class="card-link" target="_blank" rel="noopener noreferrer" href="'+E(direct)+'">'+E(e.buttonText||'Conectarme')+' ↗</a>':
+      '<span class="card-off">'+E(e.pendingText||'Enlace de conexión próximamente')+'</span>';
+  } else if(typ==='Con inscripción'){
+    const open=e.status==='Abiertas' && !!form;
+    state=e.badgeText||(open?'Inscripciones abiertas':e.status==='Cupos agotados'?'Cupos agotados':e.status==='Cerradas'?'Inscripciones cerradas':'Próximamente');
+    stateClass=open?'open':'pending';
+    cta=open?'<a class="card-link" target="_blank" rel="noopener noreferrer" href="'+E(form)+'">'+E(e.buttonText||'Inscribirme')+' ↗</a>':
+      '<span class="card-off">'+E(e.pendingText||(e.status==='Cupos agotados'?'Cupos agotados':e.status==='Cerradas'?'Inscripciones cerradas':'Inscripción aún no disponible'))+'</span>';
+  } else {state=e.badgeText||'Información de la actividad';cta=e.pendingText?'<span class="card-off">'+E(e.pendingText)+'</span>':'';}
+  let location=''; const place=String(e.location||e.accessUrl||'').trim();
+  if(place) {
+    const u=reeUrl_(place);
+    if(modality==='Virtual'||modality==='Mixta'){
+      if(u){const name=u.indexOf('zoom.us')>-1?'Zoom':u.indexOf('meet.google.com')>-1?'Google Meet':'En línea';location='<div class="event-place">◉ '+E(name)+' · Enlace de conexión disponible</div>';}
+      else location='<div class="event-place">◉ En línea · '+E(place)+'</div>';
+    } else if(u){location='<div class="event-place">● <a href="'+E(u)+'" target="_blank" rel="noopener noreferrer">Cómo llegar / Ver ubicación ↗</a></div>';}
+    else location='<div class="event-place">● Ubicación · '+E(place)+'</div>';
+  }
+  const details=e.detail?'<details class="more"><summary>¿Qué encontrarás?</summary><p>'+E(e.detail)+'</p></details>':'';
+  const foot='<div class="foot-copy">'+(e.capacityText?'<strong>'+E(e.capacityText)+'</strong>':'')+(e.footerText?'<small>'+E(e.footerText)+'</small>':'')+'</div>';
+  const aud=e.audience==='Liderazgos'?'Líderes · Coordinadoras · Directoras':e.audience==='Toda la red'?'Toda la red Biogreen':(e.audience||'Por confirmar');
+  const audienceCode=e.audience==='Liderazgos'?'liderazgo':/invitad/i.test(e.audience)?'mixto':'red';
+  return '<article class="event-card" data-entry="1" data-id="'+E(e.id)+'" data-year="'+E(reeCalendarYear_(e.start))+'" data-cycle="'+E(e.cycle.replace(/^C/,''))+'" data-city="'+E(reeSlug_(e.city))+'" data-city-text="'+E(e.city)+'" data-modality="'+E(modality)+'" data-audience="'+E(audienceCode)+'" data-archived="'+(historic?'true':'false')+'" data-search="'+E([e.title,e.summary,e.detail,e.city,e.location,cat,modality].join(' '))+'">'+
+    '<div class="event-photo">'+visual+'<span class="mode-pill '+E(reeSlug_(modality))+'">'+(modality==='Virtual'?'◉':'●')+' '+E(modality)+'</span><div class="corner-state '+stateClass+'">'+E(state)+'</div></div>'+
+    '<div class="event-main"><div class="meta"><span>'+E(cat.toUpperCase())+' · '+E(e.cycle)+'-'+E(e.year)+'</span><span>'+E(dateLine)+'</span></div><h3>'+E(e.title)+'</h3><div class="who">'+E(aud)+'</div><p>'+E(e.summary||'Información por confirmar')+'</p>'+location+details+
+    '<div class="card-bottom">'+foot+cta+'</div></div></article>';
+}
+function reeRecurso_(r) {
+  const E=reeEsc_;
+  return '<article class="resource" data-resource="1" data-year="'+E(r.year)+'" data-cycle="'+E(r.cycle.replace(/^C/,''))+'" data-line="'+E(r.line)+'"><div class="resource-head"><span class="resource-icon">'+(r.line==='1'?'▤':'◎')+'</span><span class="res-tag">'+E(r.cycle)+'-'+E(r.year)+' · '+(r.line==='1'?'NEGOCIO':'LIDERAZGO')+'</span></div><small>'+E(r.type)+'</small><h3>'+E(r.title)+'</h3><p>'+E(r.description)+'</p><a class="card-link" target="_blank" rel="noopener noreferrer" href="'+E(reeUrl_(r.url))+'">Ver material ↗</a></article>';
+}
