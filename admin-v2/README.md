@@ -1,0 +1,9 @@
+# Administración TEST V2
+
+Instalación: reemplazar el contenido de Código.gs del proyecto administrativo TEST por Instalacion_COMPLETA.gs. Los otros dos archivos son fuente de referencia: no instalarlos adicionalmente. Mantener REE_ADMIN_EMAILS y el despliegue restringido, ejecutado como usuario que accede. No tocar el proyecto Apps Script público. Implementar una nueva versión del despliegue TEST existente.
+
+Al ingresar, pulsar Crear entorno TEST V2: se crea una planilla nueva, sin copiar datos de producción ni compartirla automáticamente. La propiedad REE_TEST_SHEET_ID se configura al finalizar. El servidor exige nombre y marcador exclusivos del libro de prueba antes de cualquier lectura o escritura. La V1 y sus datos ficticios de UserProperties no se eliminan ni migran.
+
+Agenda y Biblioteca son historiales por revisión: el panel muestra el último registro por ID. Cada fila incluye ID, revisión, fecha, cuenta y acción. Cambios concurrentes del mismo registro se rechazan. No hay eliminación física. El calendario de ejemplo no es el calendario comercial oficial. La vista previa usa los renderizadores y estilos actuales del portal, dentro de un iframe sin scripts, sin activar enlaces; no incorpora las portadas históricas embebidas del servidor público.
+
+Pruebas realizadas fuera de Apps Script: sintaxis del código y JS, cobertura de campos, diez pruebas de lógica y catorce pruebas de integración con servicios Google simulados, incluidos rechazo de cuentas ajenas, persistencia simulada y bloqueo de planilla no TEST. Pendiente: autorización real, creación y persistencia en Sheets, permisos efectivos de otras cuentas, vista previa en navegador y prueba de concurrencia real. No introducir datos de distribuidoras ni modificar producción. No publicar el administrador en GitHub Pages. No hacer merge a main.
